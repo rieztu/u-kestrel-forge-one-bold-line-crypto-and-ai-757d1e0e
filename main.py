@@ -25,6 +25,11 @@ def output_dir() -> str:
 
 
 def main() -> None:
+    # Guard the competition gate up front: one line, 1-200 characters.
+    # Failing loudly here beats silently writing an entry that can
+    # never be judged.
+    if not PREDICTION or "\n" in PREDICTION or len(PREDICTION) > 200:
+        raise ValueError("prediction must be a single line of 1-200 characters")
     directory = output_dir()
     os.makedirs(directory, exist_ok=True)
     path = os.path.join(directory, "entry.txt")
